@@ -1,0 +1,123 @@
+{
+  "locations": [
+    {"id":"loc-surat","city":"Surat","state":"Gujarat","latitude":21.1702,"longitude":72.8311},
+    {"id":"loc-mumbai","city":"Mumbai","state":"Maharashtra","latitude":19.076,"longitude":72.8777},
+    {"id":"loc-nashik","city":"Nashik","state":"Maharashtra","latitude":19.9975,"longitude":73.7898},
+    {"id":"loc-pune","city":"Pune","state":"Maharashtra","latitude":18.5204,"longitude":73.8567},
+    {"id":"loc-chakan","city":"Chakan","state":"Maharashtra","latitude":18.7606,"longitude":73.8635},
+    {"id":"loc-kolhapur","city":"Kolhapur","state":"Maharashtra","latitude":16.705,"longitude":74.2433},
+    {"id":"loc-indore","city":"Indore","state":"Madhya Pradesh","latitude":22.7196,"longitude":75.8577},
+    {"id":"loc-nagpur","city":"Nagpur","state":"Maharashtra","latitude":21.1458,"longitude":79.0882},
+    {"id":"loc-vadodara","city":"Vadodara","state":"Gujarat","latitude":22.3072,"longitude":73.1812}
+  ],
+  "businesses": [
+    {"id":"n-surat","name":"Veyan Metals","kind":"supplier","location_id":"loc-surat","fund_member":true,"self_funding_paise":800000,"payout_cap_paise":800000},
+    {"id":"n-mumbai","name":"Kesra Distribution","kind":"warehouse","location_id":"loc-mumbai","fund_member":true,"self_funding_paise":400000,"payout_cap_paise":200000},
+    {"id":"n-nashik","name":"Dhara Alloy Cooperative","kind":"supplier","location_id":"loc-nashik","fund_member":true,"self_funding_paise":500000,"payout_cap_paise":300000},
+    {"id":"n-pune","name":"Talvek Components","kind":"manufacturer","location_id":"loc-pune","fund_member":true,"self_funding_paise":450000,"payout_cap_paise":350000},
+    {"id":"n-chakan","name":"Mavik Mobility","kind":"manufacturer","location_id":"loc-chakan","fund_member":true,"self_funding_paise":100000,"payout_cap_paise":600000},
+    {"id":"n-kolhapur","name":"Sahiri Materials","kind":"supplier","location_id":"loc-kolhapur","fund_member":true,"self_funding_paise":350000,"payout_cap_paise":250000},
+    {"id":"n-indore","name":"Anveta Fabrication","kind":"manufacturer","location_id":"loc-indore","fund_member":false,"self_funding_paise":300000,"payout_cap_paise":0},
+    {"id":"n-nagpur","name":"Aruni Freight Exchange","kind":"hub","location_id":"loc-nagpur","fund_member":true,"self_funding_paise":250000,"payout_cap_paise":250000},
+    {"id":"n-vadodara","name":"Rivan Thermal Systems","kind":"manufacturer","location_id":"loc-vadodara","fund_member":true,"self_funding_paise":300000,"payout_cap_paise":300000}
+  ],
+  "materials": [
+    {"id":"steel-a36","name":"Carbon steel A36","family":"carbon-steel","grade":"A36"},
+    {"id":"steel-a572","name":"Carbon steel A572 Gr 50","family":"carbon-steel","grade":"A572-50"},
+    {"id":"steel-304","name":"Stainless steel 304","family":"stainless-steel","grade":"304"},
+    {"id":"al-6061","name":"Aluminium 6061-T6","family":"aluminium","grade":"6061-T6"}
+  ],
+  "material_compatibility": [
+    {"required_id":"steel-a36","offered_id":"steel-a572"}
+  ],
+  "network_nodes": [
+    {"id":"n-surat","name":"Veyan Surat Works","kind":"supplier","location_id":"loc-surat","business_id":"n-surat"},
+    {"id":"n-mumbai","name":"Kesra Mumbai Warehouse","kind":"warehouse","location_id":"loc-mumbai","business_id":"n-mumbai"},
+    {"id":"n-nashik","name":"Dhara Nashik Stockyard","kind":"supplier","location_id":"loc-nashik","business_id":"n-nashik"},
+    {"id":"n-pune","name":"Talvek Pune Factory","kind":"factory","location_id":"loc-pune","business_id":"n-pune"},
+    {"id":"n-chakan","name":"Mavik Chakan Factory","kind":"factory","location_id":"loc-chakan","business_id":"n-chakan"},
+    {"id":"n-kolhapur","name":"Sahiri Kolhapur Stockyard","kind":"supplier","location_id":"loc-kolhapur","business_id":"n-kolhapur"},
+    {"id":"n-indore","name":"Anveta Indore Factory","kind":"factory","location_id":"loc-indore","business_id":"n-indore"},
+    {"id":"n-nagpur","name":"Aruni Nagpur Freight Hub","kind":"hub","location_id":"loc-nagpur","business_id":"n-nagpur"},
+    {"id":"n-vadodara","name":"Rivan Vadodara Factory","kind":"factory","location_id":"loc-vadodara","business_id":"n-vadodara"}
+  ],
+  "network_edges": [
+    {"id":"e-surat-mumbai","source_id":"n-surat","target_id":"n-mumbai","distance_km":285,"travel_hours":22,"cost_paise_per_kg":85,"capacity_kg":900,"operational":true},
+    {"id":"e-mumbai-surat","source_id":"n-mumbai","target_id":"n-surat","distance_km":285,"travel_hours":22,"cost_paise_per_kg":85,"capacity_kg":900,"operational":true},
+    {"id":"e-mumbai-pune","source_id":"n-mumbai","target_id":"n-pune","distance_km":150,"travel_hours":20,"cost_paise_per_kg":60,"capacity_kg":950,"operational":true},
+    {"id":"e-pune-mumbai","source_id":"n-pune","target_id":"n-mumbai","distance_km":150,"travel_hours":20,"cost_paise_per_kg":60,"capacity_kg":950,"operational":true},
+    {"id":"e-mumbai-nashik","source_id":"n-mumbai","target_id":"n-nashik","distance_km":170,"travel_hours":24,"cost_paise_per_kg":110,"capacity_kg":900,"operational":true},
+    {"id":"e-nashik-mumbai","source_id":"n-nashik","target_id":"n-mumbai","distance_km":170,"travel_hours":24,"cost_paise_per_kg":110,"capacity_kg":900,"operational":true},
+    {"id":"e-nashik-chakan","source_id":"n-nashik","target_id":"n-chakan","distance_km":185,"travel_hours":30,"cost_paise_per_kg":90,"capacity_kg":620,"operational":true},
+    {"id":"e-chakan-nashik","source_id":"n-chakan","target_id":"n-nashik","distance_km":185,"travel_hours":30,"cost_paise_per_kg":90,"capacity_kg":620,"operational":true},
+    {"id":"e-pune-chakan","source_id":"n-pune","target_id":"n-chakan","distance_km":34,"travel_hours":4,"cost_paise_per_kg":30,"capacity_kg":900,"operational":true},
+    {"id":"e-chakan-pune","source_id":"n-chakan","target_id":"n-pune","distance_km":34,"travel_hours":4,"cost_paise_per_kg":30,"capacity_kg":900,"operational":true},
+    {"id":"e-kolhapur-pune","source_id":"n-kolhapur","target_id":"n-pune","distance_km":235,"travel_hours":24,"cost_paise_per_kg":150,"capacity_kg":350,"operational":true},
+    {"id":"e-pune-kolhapur","source_id":"n-pune","target_id":"n-kolhapur","distance_km":235,"travel_hours":24,"cost_paise_per_kg":150,"capacity_kg":350,"operational":true},
+    {"id":"e-surat-vadodara","source_id":"n-surat","target_id":"n-vadodara","distance_km":150,"travel_hours":15,"cost_paise_per_kg":50,"capacity_kg":900,"operational":true},
+    {"id":"e-vadodara-surat","source_id":"n-vadodara","target_id":"n-surat","distance_km":150,"travel_hours":15,"cost_paise_per_kg":50,"capacity_kg":900,"operational":true},
+    {"id":"e-vadodara-indore","source_id":"n-vadodara","target_id":"n-indore","distance_km":340,"travel_hours":27,"cost_paise_per_kg":150,"capacity_kg":450,"operational":true},
+    {"id":"e-indore-vadodara","source_id":"n-indore","target_id":"n-vadodara","distance_km":340,"travel_hours":27,"cost_paise_per_kg":150,"capacity_kg":450,"operational":true},
+    {"id":"e-indore-nagpur","source_id":"n-indore","target_id":"n-nagpur","distance_km":445,"travel_hours":32,"cost_paise_per_kg":160,"capacity_kg":450,"operational":true},
+    {"id":"e-nagpur-indore","source_id":"n-nagpur","target_id":"n-indore","distance_km":445,"travel_hours":32,"cost_paise_per_kg":160,"capacity_kg":450,"operational":true},
+    {"id":"e-nagpur-pune","source_id":"n-nagpur","target_id":"n-pune","distance_km":710,"travel_hours":43,"cost_paise_per_kg":190,"capacity_kg":450,"operational":true},
+    {"id":"e-pune-nagpur","source_id":"n-pune","target_id":"n-nagpur","distance_km":710,"travel_hours":43,"cost_paise_per_kg":190,"capacity_kg":450,"operational":true},
+    {"id":"e-vadodara-nashik","source_id":"n-vadodara","target_id":"n-nashik","distance_km":330,"travel_hours":30,"cost_paise_per_kg":140,"capacity_kg":450,"operational":true},
+    {"id":"e-nashik-vadodara","source_id":"n-nashik","target_id":"n-vadodara","distance_km":330,"travel_hours":30,"cost_paise_per_kg":140,"capacity_kg":450,"operational":true},
+    {"id":"e-nashik-nagpur","source_id":"n-nashik","target_id":"n-nagpur","distance_km":650,"travel_hours":45,"cost_paise_per_kg":185,"capacity_kg":350,"operational":true},
+    {"id":"e-nagpur-nashik","source_id":"n-nagpur","target_id":"n-nashik","distance_km":650,"travel_hours":45,"cost_paise_per_kg":185,"capacity_kg":350,"operational":true},
+    {"id":"e-mumbai-kolhapur","source_id":"n-mumbai","target_id":"n-kolhapur","distance_km":375,"travel_hours":30,"cost_paise_per_kg":150,"capacity_kg":500,"operational":false}
+  ],
+  "warehouses": [
+    {"id":"wh-mumbai","node_id":"n-mumbai","storage_capacity_kg":20000}
+  ],
+  "suppliers": [
+    {"id":"sup-surat","node_id":"n-surat","participates":true},
+    {"id":"sup-nashik","node_id":"n-nashik","participates":true},
+    {"id":"sup-kolhapur","node_id":"n-kolhapur","participates":true}
+  ],
+  "supply_dependencies": [
+    {"id":"dep-surat-mumbai","provider_node_id":"n-surat","consumer_node_id":"n-mumbai","material_id":"steel-a36","kind":"supplies"},
+    {"id":"dep-mumbai-pune","provider_node_id":"n-mumbai","consumer_node_id":"n-pune","material_id":"steel-a36","kind":"distributes"},
+    {"id":"dep-mumbai-chakan","provider_node_id":"n-mumbai","consumer_node_id":"n-chakan","material_id":"steel-a36","kind":"distributes"},
+    {"id":"dep-surat-vadodara","provider_node_id":"n-surat","consumer_node_id":"n-vadodara","material_id":"al-6061","kind":"supplies"},
+    {"id":"dep-pune-chakan","provider_node_id":"n-pune","consumer_node_id":"n-chakan","material_id":"steel-a36","kind":"depends_on"},
+    {"id":"dep-nashik-indore","provider_node_id":"n-nashik","consumer_node_id":"n-indore","material_id":"steel-a572","kind":"supplies"}
+  ],
+  "production_demands": [
+    {"id":"d-01-pune-steel","node_id":"n-pune","material_id":"steel-a36","daily_consumption_kg":100,"downtime_paise_per_day":550000},
+    {"id":"d-02-chakan-steel","node_id":"n-chakan","material_id":"steel-a36","daily_consumption_kg":80,"downtime_paise_per_day":1600000},
+    {"id":"d-03-indore-steel","node_id":"n-indore","material_id":"steel-a572","daily_consumption_kg":40,"downtime_paise_per_day":420000},
+    {"id":"d-04-vadodara-al","node_id":"n-vadodara","material_id":"al-6061","daily_consumption_kg":65,"downtime_paise_per_day":650000}
+  ],
+  "inventory": [
+    {"id":"inv-pune-a36","node_id":"n-pune","material_id":"steel-a36","on_hand_kg":220,"reserved_kg":20,"protected_kg":200,"procurement_paise_per_kg":650,"participates":false},
+    {"id":"inv-chakan-a36","node_id":"n-chakan","material_id":"steel-a36","on_hand_kg":160,"reserved_kg":0,"protected_kg":160,"procurement_paise_per_kg":650,"participates":false},
+    {"id":"inv-nashik-a572","node_id":"n-nashik","material_id":"steel-a572","on_hand_kg":720,"reserved_kg":40,"protected_kg":200,"procurement_paise_per_kg":680,"participates":true},
+    {"id":"inv-kolhapur-a36","node_id":"n-kolhapur","material_id":"steel-a36","on_hand_kg":310,"reserved_kg":30,"protected_kg":100,"procurement_paise_per_kg":660,"participates":true},
+    {"id":"inv-kolhapur-304","node_id":"n-kolhapur","material_id":"steel-304","on_hand_kg":1600,"reserved_kg":50,"protected_kg":100,"procurement_paise_per_kg":810,"participates":true},
+    {"id":"inv-surat-a36","node_id":"n-surat","material_id":"steel-a36","on_hand_kg":550,"reserved_kg":70,"protected_kg":260,"procurement_paise_per_kg":620,"participates":true},
+    {"id":"inv-surat-al","node_id":"n-surat","material_id":"al-6061","on_hand_kg":620,"reserved_kg":150,"protected_kg":170,"procurement_paise_per_kg":950,"participates":true},
+    {"id":"inv-indore-a572","node_id":"n-indore","material_id":"steel-a572","on_hand_kg":375,"reserved_kg":15,"protected_kg":300,"procurement_paise_per_kg":695,"participates":true},
+    {"id":"inv-vadodara-al","node_id":"n-vadodara","material_id":"al-6061","on_hand_kg":250,"reserved_kg":20,"protected_kg":200,"procurement_paise_per_kg":970,"participates":false}
+  ],
+  "shipments": [
+    {"id":"sh-pune-001","origin_node_id":"n-surat","current_node_id":"n-mumbai","demand_id":"d-01-pune-steel","material_id":"steel-a36","quantity_kg":620,"departure_hour":0,"status":"in_transit","route_node_ids":["n-surat","n-mumbai","n-pune"]},
+    {"id":"sh-chakan-001","origin_node_id":"n-surat","current_node_id":"n-surat","demand_id":"d-02-chakan-steel","material_id":"steel-a36","quantity_kg":560,"departure_hour":0,"status":"planned","route_node_ids":["n-surat","n-mumbai","n-pune","n-chakan"]},
+    {"id":"sh-vadodara-001","origin_node_id":"n-surat","current_node_id":"n-surat","demand_id":"d-04-vadodara-al","material_id":"al-6061","quantity_kg":300,"departure_hour":24,"status":"planned","route_node_ids":["n-surat","n-vadodara"]}
+  ],
+  "disruption_scenarios": [
+    {"id":"flood-mumbai-pune","name":"Mumbai–Pune Flood","kind":"flood","description":"Flooding closes both directions of the Mumbai–Pune connection.","parameters":{"type":"flood","edge_ids":["e-mumbai-pune","e-pune-mumbai"]}},
+    {"id":"breakdown-pune-truck","name":"Pune Steel Truck Breakdown","kind":"vehicle_breakdown","description":"A loaded truck stops at its current Mumbai node for 72 hours. A replacement can transfer the load in six hours.","parameters":{"type":"vehicle_breakdown","shipment_id":"sh-pune-001","delay_hours":72}},
+    {"id":"closure-mumbai-warehouse","name":"Mumbai Warehouse Closure","kind":"warehouse_closure","description":"The Mumbai distribution warehouse is inaccessible for the planning horizon.","parameters":{"type":"warehouse_closure","node_id":"n-mumbai"}},
+    {"id":"failure-surat-supplier","name":"Surat Supplier Failure","kind":"supplier_failure","description":"Veyan cannot dispatch planned shipments. Loads already moving can continue.","parameters":{"type":"supplier_failure","supplier_id":"sup-surat"}},
+    {"id":"no-disruption","name":"No Disruption","kind":"none","description":"Reference scenario for normal operations.","parameters":{"type":"none"}}
+  ],
+  "fund_contributions": [
+    {"id":"fc-surat","business_id":"n-surat","amount_paise":100000},
+    {"id":"fc-pune","business_id":"n-pune","amount_paise":200000},
+    {"id":"fc-chakan","business_id":"n-chakan","amount_paise":220000},
+    {"id":"fc-nashik","business_id":"n-nashik","amount_paise":120000},
+    {"id":"fc-mumbai","business_id":"n-mumbai","amount_paise":60000}
+  ]
+}
